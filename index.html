@@ -1,0 +1,166 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+const title = "SITEX | Sites profissionais para empresas";
+const description =
+  "Criamos sites rápidos, modernos e que convertem para a sua empresa. Design sob medida, entrega em dias.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+const services = [
+  { icon: "🚀", title: "Sites institucionais", text: "Presença digital sólida, rápida e alinhada à identidade da sua empresa." },
+  { icon: "📱", title: "Landing pages", text: "Páginas focadas em conversão, otimizadas para campanhas e anúncios." },
+  { icon: "⚙️", title: "Manutenção & SEO", text: "Melhorias contínuas, performance e posicionamento no Google." },
+];
+
+const steps = [
+  { n: "1", title: "Conversa inicial", text: "Entendemos seu negócio, público e objetivos." },
+  { n: "2", title: "Design & desenvolvimento", text: "Criamos o site sob medida, do layout ao código." },
+  { n: "3", title: "Publicação", text: "Colocamos no ar com domínio, performance e suporte." },
+];
+
+const whats =
+  "https://wa.me/5548999626232?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20site.";
+
+function Index() {
+  return (
+    <div className="relative min-h-screen bg-background text-foreground">
+      <div className="page-glow" aria-hidden="true" />
+      <div className="relative">
+        <header className="mx-auto w-[min(1100px,92%)]">
+          <nav className="flex h-[75px] items-center justify-between border-b border-border">
+            <div className="text-[23px] font-bold text-primary">
+              SITE<span className="text-foreground">X</span>
+            </div>
+            <a href={whats} target="_blank" rel="noopener noreferrer"
+              className="rounded-[10px] border border-primary px-[18px] py-[10px] text-sm text-primary transition-colors hover:bg-primary/10">
+              Fale conosco
+            </a>
+          </nav>
+        </header>
+
+        <main className="mx-auto w-[min(1100px,92%)]">
+          <section className="flex min-h-[580px] items-center justify-center text-center md:min-h-[650px]">
+            <div className="max-w-[800px]">
+              <span className="mb-6 inline-block rounded-full border border-primary/35 px-[14px] py-2 text-[13px] text-primary">
+                Sites profissionais entregues em dias
+              </span>
+              <h1 className="text-[clamp(42px,8vw,78px)] leading-none font-bold">
+                Seu negócio merece um <span className="text-primary">site de verdade</span>
+              </h1>
+              <p className="mx-auto my-6 max-w-[650px] text-[19px] leading-relaxed text-muted-foreground">
+                Criamos sites rápidos, bonitos e preparados para vender. Design sob medida,
+                performance impecável e suporte contínuo para a sua empresa.
+              </p>
+              <a href={whats} target="_blank" rel="noopener noreferrer"
+                className="glow-btn inline-block rounded-[14px] bg-primary px-[30px] py-[17px] font-bold text-primary-foreground">
+                Solicitar orçamento
+              </a>
+            </div>
+          </section>
+
+          <section className="py-20">
+            <div className="mb-11 text-center">
+              <h2 className="mb-2.5 text-[38px] font-bold">O que fazemos</h2>
+              <p className="text-muted-foreground">Soluções completas para a sua presença online</p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {services.map((s) => (
+                <article key={s.title} className="card-surface rounded-[18px] p-[30px]">
+                  <div className="text-[35px]">{s.icon}</div>
+                  <h3 className="mt-5 text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{s.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="py-20">
+            <div className="mb-11 text-center">
+              <h2 className="mb-2.5 text-[38px] font-bold">Como funciona</h2>
+              <p className="text-muted-foreground">Um processo simples, do briefing ao site no ar</p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {steps.map((s) => (
+                <div key={s.n} className="p-[25px] text-center">
+                  <div className="mx-auto flex h-[50px] w-[50px] items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">
+                    {s.n}
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{s.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="contato" className="py-20">
+            <div className="cta-surface rounded-[25px] px-6 py-[60px] text-center">
+              <h2 className="text-[40px] font-bold">Pronto para colocar seu site no ar?</h2>
+              <p className="mt-3 mb-8 text-muted-foreground">
+                Fale com a gente e receba uma proposta sem compromisso.
+              </p>
+              <a href={whats} target="_blank" rel="noopener noreferrer"
+                className="glow-btn inline-block rounded-[14px] bg-primary px-[30px] py-[17px] font-bold text-primary-foreground">
+                Falar com um especialista
+              </a>
+            </div>
+          </section>
+        </main>
+
+        <footer className="border-t border-border py-10 text-center text-muted-foreground/70">
+          © {new Date().getFullYear()} SITEX — Sites para empresas
+        </footer>
+      </div>
+    </div>
+  );
+}
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.12 0.02 250);
+  --foreground: oklch(0.98 0.005 240);
+  --card: oklch(0.17 0.022 245);
+  --primary: oklch(0.83 0.14 205);
+  --primary-foreground: oklch(0.16 0.03 220);
+  --muted-foreground: oklch(0.75 0.02 235);
+  --accent: oklch(0.55 0.16 250);
+  --border: oklch(1 0 0 / 10%);
+  --ring: oklch(0.83 0.14 205);
+}
+
+@utility page-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, oklch(0.83 0.14 205 / 0.13), transparent 32%),
+    radial-gradient(circle at 80% 80%, oklch(0.6 0.18 255 / 0.13), transparent 32%);
+}
+
+@utility glow-btn {
+  box-shadow: 0 0 30px oklch(0.83 0.14 205 / 0.25);
+  transition: all 0.2s ease;
+  &:hover { transform: scale(1.05); box-shadow: 0 0 45px oklch(0.83 0.14 205 / 0.5); }
+}
+
+@utility card-surface {
+  background: oklch(0.16 0.025 240);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  transition: all 0.3s ease;
+  &:hover { transform: translateY(-7px); border-color: oklch(0.83 0.14 205 / 0.4); }
+}
+
+@utility cta-surface {
+  background: linear-gradient(135deg, oklch(0.19 0.03 235), oklch(0.14 0.025 240));
+  border: 1px solid oklch(0.83 0.14 205 / 0.2);
+}
